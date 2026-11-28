@@ -1,0 +1,51 @@
+#define BLYNK_TEMPLATE_ID "TMPL3X54VsYxv"
+#define BLYNK_TEMPLATE_NAME "AUTOMATION"
+#define BLYNK_AUTH_TOKEN "Bj8Z-VJqj55MjNO_LTZCl-28KZbC_r8Q"
+
+#include <WiFi.h>
+#include <WiFiClient.h>
+#include <BlynkSimpleEsp32.h>
+
+// Replace with your WiFi credentials
+char ssid[] = "My Galaxy";
+char pass[] = "018@lucky";
+
+// Relay pins
+#define RELAY1_PIN 13
+#define RELAY2_PIN 12
+
+void setup()
+{
+  // Debug console
+  Serial.begin(115200);
+
+  // Setup relay pins
+  pinMode(RELAY1_PIN, OUTPUT);
+  pinMode(RELAY2_PIN, OUTPUT);
+
+  // Set relays OFF initially
+  digitalWrite(RELAY1_PIN, LOW);
+  digitalWrite(RELAY2_PIN, LOW);
+
+  // Connect to Blynk
+  Blynk.begin(BLYNK_AUTH_TOKEN, ssid, pass);
+}
+
+// Relay 1 control (V0)
+BLYNK_WRITE(V1)
+{
+  int relayState = param.asInt();
+  digitalWrite(RELAY1_PIN, relayState);
+}
+
+// Relay 2 control (V1)
+BLYNK_WRITE(V2)
+{
+  int relayState = param.asInt();
+  digitalWrite(RELAY2_PIN, relayState);
+}
+
+void loop()
+{
+  Blynk.run();
+}
